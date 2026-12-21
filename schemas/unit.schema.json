@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Unit",
+  "type": "object",
+  "required": ["id", "name", "color", "speed", "hp", "icon"],
+  "properties": {
+    "id":    { "type": "string" },
+    "name":  { "type": "string" },
+    "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "speed": { "type": "number", "minimum": 0 },
+    "hp":    { "type": "number", "minimum": 1 },
+    "icon":  { "type": "string", "maxLength": 4 }
+  }
+}
