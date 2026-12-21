@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reinos — Strategy</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/sprint2.css">
+  <link rel="stylesheet" href="/css/sprint3.css">
+  <link rel="stylesheet" href="/css/sprint4.css">
+  <link rel="stylesheet" href="/css/sprint5.css">
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <div class="brand">⚔️ Reinos</div>
+      <div id="room-info"></div>
+      <div id="kingdom-hud">
+        <span id="kh-name">—</span>
+        <span class="res gold" id="kh-gold">💰 0</span>
+        <span class="res food" id="kh-food">🌾 0</span>
+        <span class="res wood" id="kh-wood">🪵 0</span>
+        <span class="res army" id="kh-army">⚔️ 0</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-toggle-view" title="Cambiar vista (Tab)">Vista: <span id="view-label">3D</span></button>
+        <button id="btn-mic">🎙️ Mic OFF</button>
+        <button id="btn-spy">🕵️ Sigilo</button>
+        <button id="btn-copy-link">📋 Copiar enlace</button>
+        <button id="btn-toggle-sidebar">☰</button>
+      </div>
+    </header>
+
+    <main id="stage" class="mode-3d">
+      <canvas id="scene-2d"></canvas>
+      <canvas id="scene-3d"></canvas>
+
+      <div id="hud">
+        <div id="players-list"></div>
+        <div id="events-feed"></div>
+      </div>
+
+      <aside id="sidebar" class="collapsed">
+        <nav class="tabs">
+          <button data-tab="kingdom" class="active">🏰 Reino</button>
+          <button data-tab="army">⚔️ Ejército</button>
+          <button data-tab="wars">🔥 Guerras</button>
+          <button data-tab="contracts">📜 Contratos</button>
+          <button data-tab="vaults">🔐 Bóvedas</button>
+          <button data-tab="family">👪 Familia</button>
+          <button data-tab="tavern">🎲 Taberna</button>
+        </nav>
+        <div class="tab-content" id="tab-kingdom"></div>
+        <div class="tab-content" id="tab-army" hidden></div>
+        <div class="tab-content" id="tab-wars" hidden></div>
+        <div class="tab-content" id="tab-contracts" hidden></div>
+        <div class="tab-content" id="tab-vaults" hidden></div>
+        <div class="tab-content" id="tab-family" hidden></div>
+        <div class="tab-content" id="tab-tavern" hidden></div>
+      </aside>
+
+      <div id="battle-modal" class="overlay hidden">
+        <div class="modal">
+          <h1 id="battle-title">Batalla</h1>
+          <div id="battle-body"></div>
+          <div class="row"><button id="btn-battle-close">Cerrar</button></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="lobby" class="overlay">
+    <div class="modal lobby-modal">
+      <div class="lobby-hero">
+        <div class="lobby-crown">👑</div>
+        <h1>Reinos</h1>
+        <p class="muted">Estrategia multijugador · 2D / 3D · Voz espacial</p>
+      </div>
+      <label>Tu nombre
+        <input id="input-name" type="text" placeholder="Anónimo" maxlength="20">
+      </label>
+      <label>Sala
+        <input id="input-room" type="text" placeholder="room-1" value="room-1">
+      </label>
+      <div class="row">
+        <button id="btn-join">Entrar</button>
+        <button id="btn-create" class="secondary">Crear nueva</button>
+      </div>
+      <p class="muted small">Pulsa <kbd>Tab</kbd> en el juego para alternar 2D ↔ 3D.</p>
+    </div>
+  </div>
+
+  <div id="hideout-prompt" class="hideout-prompt hidden">
+    <span>🌿 Escondite cercano</span><kbd>E</kbd><span>para ocultarte</span>
+  </div>
+  <div id="voice-status" class="voice-status hidden">
+    <span id="voice-dot">●</span> <span id="voice-text">Micrófono activo</span>
+  </div>
+  <div id="spy-badge" class="spy-badge hidden">
+    🕵️ Modo sigilo — <span id="spy-npc-name"></span>
+    <button id="btn-spy-exit">Salir</button>
+  </div>
+
+  <div id="cine-modal" class="overlay hidden">
+    <div class="modal cine-modal">
+      <h1 id="cine-title">...</h1>
+      <div id="cine-body"></div>
+      <div class="row"><button id="btn-cine-close">Continuar</button></div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="importmap">
+  { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+  </script>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
